@@ -50,7 +50,100 @@ const ChatInterface = ({ messages, chatInput, setChatInput, handleChatSubmit }) 
                   ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white' 
                   : 'bg-gradient-to-r from-gray-100 to-gray-200 text-gray-800'
               } shadow-lg`}>
-                <p className="text-sm leading-relaxed">{message.text}</p>
+                <p className="text-sm leading-relaxed whitespace-pre-line">{message.text}</p>
+                
+                {/* Order Actions */}
+                {message.action === 'order' && (
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <button 
+                      onClick={() => handleChatSubmit('Yes, add to cart')}
+                      className="bg-green-500 text-white px-3 py-1 rounded-full text-xs hover:bg-green-600 transition-colors"
+                    >
+                      Add to Cart
+                    </button>
+                    <button 
+                      onClick={() => handleChatSubmit('No, thanks')}
+                      className="bg-gray-500 text-white px-3 py-1 rounded-full text-xs hover:bg-gray-600 transition-colors"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                )}
+
+                {/* Price Range Selection */}
+                {message.action === 'price_range' && message.data?.ranges && (
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {message.data.ranges.map(range => (
+                      <button
+                        key={range.name}
+                        onClick={() => handleChatSubmit(`Show books ${range.name}`)}
+                        className="bg-blue-500 text-white px-3 py-1 rounded-full text-xs hover:bg-blue-600 transition-colors"
+                      >
+                        {range.name} ({range.count})
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Book Series */}
+                {message.action === 'series' && message.data?.series && (
+                  <div className="mt-2 space-y-2">
+                    <p className="text-sm font-semibold">Books in the series:</p>
+                    <div className="flex flex-wrap gap-2">
+                      {message.data.series.map(book => (
+                        <button
+                          key={book.id}
+                          onClick={() => handleChatSubmit(`Tell me about ${book.title}`)}
+                          className="bg-purple-500 text-white px-3 py-1 rounded-full text-xs hover:bg-purple-600 transition-colors"
+                        >
+                          {book.title}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Author's Other Books */}
+                {message.action === 'author_books' && message.data?.books && (
+                  <div className="mt-2 space-y-2">
+                    <p className="text-sm font-semibold">More by this author:</p>
+                    <div className="flex flex-wrap gap-2">
+                      {message.data.books.map(book => (
+                        <button
+                          key={book.id}
+                          onClick={() => handleChatSubmit(`Tell me about ${book.title}`)}
+                          className="bg-indigo-500 text-white px-3 py-1 rounded-full text-xs hover:bg-indigo-600 transition-colors"
+                        >
+                          {book.title}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Quick Actions */}
+                {message.action === 'book_details' && (
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <button
+                      onClick={() => handleChatSubmit(`Show more by ${message.data.book.author}`)}
+                      className="bg-blue-500 text-white px-3 py-1 rounded-full text-xs hover:bg-blue-600 transition-colors"
+                    >
+                      More by Author
+                    </button>
+                    <button
+                      onClick={() => handleChatSubmit(`Find similar books`)}
+                      className="bg-purple-500 text-white px-3 py-1 rounded-full text-xs hover:bg-purple-600 transition-colors"
+                    >
+                      Similar Books
+                    </button>
+                    <button
+                      onClick={() => handleChatSubmit(`Add "${message.data.book.title}" to cart`)}
+                      className="bg-green-500 text-white px-3 py-1 rounded-full text-xs hover:bg-green-600 transition-colors"
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
           ))}
